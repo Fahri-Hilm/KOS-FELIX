@@ -134,119 +134,129 @@ export function PenghuniClient({ initialTenants, availableRooms, ownerId }: Peng
   )
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="space-y-8"
-    >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-4xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-            Daftar Penghuni 🏠
-          </h1>
-          <p className="text-slate-500 mt-2 text-lg">Kelola data penghuni dan status sewa dengan mudah ✨</p>
-        </div>
+    <div className="min-h-screen bg-[#0D0E14] text-white font-sans selection:bg-purple-500/30 -m-8 p-8">
+      <div className="max-w-7xl mx-auto space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-medium text-white">Daftar Penghuni</h2>
+            <p className="text-gray-500 text-sm mt-1">Kelola data penghuni dan status sewa</p>
+          </div>
         
         <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
           <DialogTrigger asChild>
-            <Button className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white gap-2 rounded-full shadow-lg shadow-indigo-500/30 transition-all hover:scale-105">
-              <Plus className="w-4 h-4" /> Tambah Penghuni
-            </Button>
+            <button className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition-all shadow-lg shadow-purple-900/20">
+              <Plus className="w-4 h-4" />
+              <span>Tambah Penghuni</span>
+            </button>
           </DialogTrigger>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="bg-[#1A1B23] border-gray-800 text-white sm:max-w-[600px]">
             <DialogHeader>
-              <DialogTitle>Tambah Penghuni Baru</DialogTitle>
-              <DialogDescription>
+              <DialogTitle className="text-white">Tambah Penghuni Baru</DialogTitle>
+              <DialogDescription className="text-gray-400">
                 Isi data lengkap penghuni baru. Password default: 123456
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleCreate} className="space-y-4 mt-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FloatLabelInput 
-                  label="Nama Lengkap" 
-                  value={formData.namaLengkap}
-                  onChange={(e) => setFormData({...formData, namaLengkap: e.target.value})}
-                  required
-                />
-                <FloatLabelInput 
-                  label="Email (untuk login)" 
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  required
-                />
-                <FloatLabelInput 
-                  label="No. KTP / Identitas" 
-                  value={formData.noIdentitas}
-                  onChange={(e) => setFormData({...formData, noIdentitas: e.target.value})}
-                  required
-                />
                 <div className="space-y-1">
-                  <Label htmlFor="ktp-upload" className="text-xs text-slate-500">Foto KTP (Opsional)</Label>
+                  <Label className="text-gray-400">Nama Lengkap</Label>
+                  <Input 
+                    value={formData.namaLengkap}
+                    onChange={(e) => setFormData({...formData, namaLengkap: e.target.value})}
+                    required
+                    className="bg-[#13141C] border-gray-800 text-white focus:border-purple-500"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-gray-400">Email (untuk login)</Label>
+                  <Input 
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    required
+                    className="bg-[#13141C] border-gray-800 text-white focus:border-purple-500"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label className="text-gray-400">No. KTP / Identitas</Label>
+                  <Input 
+                    value={formData.noIdentitas}
+                    onChange={(e) => setFormData({...formData, noIdentitas: e.target.value})}
+                    required
+                    className="bg-[#13141C] border-gray-800 text-white focus:border-purple-500"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="ktp-upload" className="text-xs text-gray-500">Foto KTP (Opsional)</Label>
                   <Input 
                     id="ktp-upload"
                     type="file" 
                     accept="image/*"
                     onChange={(e) => setKtpFile(e.target.files?.[0] || null)}
-                    className="cursor-pointer"
+                    className="cursor-pointer bg-[#13141C] border-gray-800 text-gray-400 file:text-white file:bg-gray-800"
                   />
                 </div>
-                <FloatLabelInput 
-                  label="No. Telepon" 
-                  value={formData.noTelepon}
-                  onChange={(e) => setFormData({...formData, noTelepon: e.target.value})}
-                  required
-                />
+                <div className="space-y-1">
+                  <Label className="text-gray-400">No. Telepon</Label>
+                  <Input 
+                    value={formData.noTelepon}
+                    onChange={(e) => setFormData({...formData, noTelepon: e.target.value})}
+                    required
+                    className="bg-[#13141C] border-gray-800 text-white focus:border-purple-500"
+                  />
+                </div>
               </div>
               
               <div className="space-y-2">
-                <Label>Alamat Asal</Label>
+                <Label className="text-gray-400">Alamat Asal</Label>
                 <Input 
                   value={formData.alamatAsal}
                   onChange={(e) => setFormData({...formData, alamatAsal: e.target.value})}
                   required
+                  className="bg-[#13141C] border-gray-800 text-white focus:border-purple-500"
                 />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Pilih Kamar</Label>
+                  <Label className="text-gray-400">Pilih Kamar</Label>
                   <Select 
                     value={formData.kamarId} 
                     onValueChange={(val) => setFormData({...formData, kamarId: val})}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="bg-[#13141C] border-gray-800 text-white">
                       <SelectValue placeholder="Pilih kamar kosong" />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="bg-[#1A1B23] border-gray-800 text-white">
                       {availableRooms.map(room => (
-                        <SelectItem key={room.id} value={room.id}>
+                        <SelectItem key={room.id} value={room.id} className="focus:bg-[#242632] focus:text-white">
                           Kamar {room.nomorKamar} - {room.tipe}
                         </SelectItem>
                       ))}
                       {availableRooms.length === 0 && (
-                        <SelectItem value="none" disabled>Tidak ada kamar kosong</SelectItem>
+                        <SelectItem value="none" disabled className="text-gray-500">Tidak ada kamar kosong</SelectItem>
                       )}
                     </SelectContent>
                   </Select>
                 </div>
                 
                 <div className="space-y-2">
-                  <Label>Tanggal Masuk</Label>
+                  <Label className="text-gray-400">Tanggal Masuk</Label>
                   <Input 
                     type="date"
                     value={formData.tanggalCheckIn}
                     onChange={(e) => setFormData({...formData, tanggalCheckIn: e.target.value})}
                     required
+                    className="bg-[#13141C] border-gray-800 text-white focus:border-purple-500"
                   />
                 </div>
               </div>
 
               <div className="flex justify-end gap-3 pt-4">
-                <Button type="button" variant="outline" onClick={() => setIsAddOpen(false)}>
+                <Button type="button" variant="ghost" onClick={() => setIsAddOpen(false)} className="text-gray-400 hover:text-white hover:bg-white/10">
                   Batal
                 </Button>
-                <Button type="submit" className="bg-indigo-600 text-white" disabled={isLoading}>
+                <Button type="submit" className="bg-purple-600 hover:bg-purple-700 text-white" disabled={isLoading}>
                   {isLoading ? 'Menyimpan...' : 'Simpan Data'}
                 </Button>
               </div>
@@ -255,13 +265,13 @@ export function PenghuniClient({ initialTenants, availableRooms, ownerId }: Peng
         </Dialog>
       </div>
 
-      <div className="bg-white/80 backdrop-blur-xl rounded-2xl border border-slate-200/60 shadow-xl shadow-indigo-100/50 overflow-hidden">
-        <div className="p-6 border-b border-slate-100 flex gap-4">
+      <div className="bg-[#1A1B23] rounded-2xl border border-gray-800 overflow-hidden">
+        <div className="p-6 border-b border-gray-800 flex gap-4">
           <div className="relative flex-1 max-w-sm group">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-indigo-500 transition-colors" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 group-focus-within:text-purple-500 transition-colors" />
             <Input 
               placeholder="Cari nama atau nomor kamar..." 
-              className="pl-10 border-slate-200 focus-visible:ring-indigo-500 rounded-full bg-slate-50/50 focus:bg-white transition-all"
+              className="pl-10 bg-[#13141C] border-gray-800 text-gray-300 focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/20 rounded-xl transition-all"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -269,14 +279,14 @@ export function PenghuniClient({ initialTenants, availableRooms, ownerId }: Peng
         </div>
 
         <Table>
-          <TableHeader className="bg-slate-50/50">
-            <TableRow>
-              <TableHead>Nama Penghuni</TableHead>
-              <TableHead>Kamar</TableHead>
-              <TableHead>No. Telepon</TableHead>
-              <TableHead>Tanggal Masuk</TableHead>
-              <TableHead>Status Sewa</TableHead>
-              <TableHead className="text-right">Aksi</TableHead>
+          <TableHeader className="bg-[#13141C] border-b border-gray-800">
+            <TableRow className="border-gray-800 hover:bg-transparent">
+              <TableHead className="text-gray-400 font-medium">Nama Penghuni</TableHead>
+              <TableHead className="text-gray-400 font-medium">Kamar</TableHead>
+              <TableHead className="text-gray-400 font-medium">No. Telepon</TableHead>
+              <TableHead className="text-gray-400 font-medium">Tanggal Masuk</TableHead>
+              <TableHead className="text-gray-400 font-medium">Status Sewa</TableHead>
+              <TableHead className="text-right text-gray-400 font-medium">Aksi</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -288,47 +298,47 @@ export function PenghuniClient({ initialTenants, availableRooms, ownerId }: Peng
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ delay: index * 0.05 }}
-                className="group hover:bg-indigo-50/30 transition-colors border-b border-slate-100 last:border-0"
+                className="group hover:bg-[#242632]/50 transition-colors border-b border-gray-800 last:border-0"
               >
                 <TableCell className="py-4">
                   <div className="flex items-center gap-3">
-                    <Avatar className="h-10 w-10 ring-2 ring-white shadow-sm">
+                    <Avatar className="h-10 w-10 border border-gray-700">
                       <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${tenant.namaLengkap}`} />
-                      <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-500 text-white">
+                      <AvatarFallback className="bg-[#242632] text-gray-300">
                         {tenant.namaLengkap.substring(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <p className="font-semibold text-slate-900 group-hover:text-indigo-700 transition-colors">{tenant.namaLengkap}</p>
-                      <p className="text-xs text-slate-500">{tenant.user.email}</p>
+                      <p className="font-medium text-white group-hover:text-purple-400 transition-colors">{tenant.namaLengkap}</p>
+                      <p className="text-xs text-gray-500">{tenant.user.email}</p>
                     </div>
                   </div>
                 </TableCell>
                 <TableCell>
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium bg-[#242632] text-gray-300 border border-gray-700">
                     #{tenant.kamar.nomorKamar}
                   </span>
                 </TableCell>
-                <TableCell className="text-slate-600">{tenant.noTelepon}</TableCell>
-                <TableCell className="text-slate-600">{new Date(tenant.tanggalCheckIn).toLocaleDateString('id-ID', { dateStyle: 'medium' })}</TableCell>
+                <TableCell className="text-gray-400">{tenant.noTelepon}</TableCell>
+                <TableCell className="text-gray-400">{new Date(tenant.tanggalCheckIn).toLocaleDateString('id-ID', { dateStyle: 'medium' })}</TableCell>
                 <TableCell>
                   <StatusBadge status={tenant.statusSewa} />
                 </TableCell>
                 <TableCell className="text-right">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full hover:bg-indigo-50 hover:text-indigo-600">
+                      <button className="p-2 hover:bg-[#242632] rounded-lg text-gray-400 hover:text-white transition-colors">
                         <MoreVertical className="w-4 h-4" />
-                      </Button>
+                      </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="rounded-xl shadow-xl border-slate-100">
-                      <DropdownMenuLabel>Aksi</DropdownMenuLabel>
-                      <DropdownMenuItem className="rounded-lg cursor-pointer">
+                    <DropdownMenuContent align="end" className="bg-[#1A1B23] border-gray-800 text-gray-300">
+                      <DropdownMenuLabel className="text-gray-500 text-xs">Aksi</DropdownMenuLabel>
+                      <DropdownMenuItem className="hover:bg-[#242632] focus:bg-[#242632] cursor-pointer">
                         <FileText className="w-4 h-4 mr-2" /> Detail Kontrak
                       </DropdownMenuItem>
-                      <DropdownMenuSeparator />
+                      <DropdownMenuSeparator className="bg-gray-800" />
                       <DropdownMenuItem 
-                        className="text-red-600 focus:text-red-600 rounded-lg cursor-pointer focus:bg-red-50"
+                        className="text-red-400 hover:bg-red-500/10 focus:bg-red-500/10 cursor-pointer"
                         onClick={() => handleArchive(tenant.id)}
                       >
                         <UserX className="w-4 h-4 mr-2" /> Non-aktifkan
@@ -342,9 +352,9 @@ export function PenghuniClient({ initialTenants, availableRooms, ownerId }: Peng
             {filteredTenants.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="text-center py-12">
-                  <div className="flex flex-col items-center justify-center text-slate-400">
-                    <div className="h-12 w-12 rounded-full bg-slate-50 flex items-center justify-center mb-3">
-                      <Search className="w-6 h-6 text-slate-300" />
+                  <div className="flex flex-col items-center justify-center text-gray-500">
+                    <div className="h-12 w-12 rounded-full bg-[#1A1B23] border border-gray-800 flex items-center justify-center mb-3">
+                      <Search className="w-6 h-6 text-gray-600" />
                     </div>
                     <p>Tidak ada data penghuni ditemukan</p>
                   </div>
@@ -354,6 +364,7 @@ export function PenghuniClient({ initialTenants, availableRooms, ownerId }: Peng
           </TableBody>
         </Table>
       </div>
-    </motion.div>
+    </div>
+    </div>
   )
 }

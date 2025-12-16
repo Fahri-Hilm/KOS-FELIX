@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { FloatLabelInput } from '@/components/ui/float-label-input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Label } from '@/components/ui/label'
-import { Plus, Search, Filter } from 'lucide-react'
+import { Plus, Search, Filter, LayoutGrid, List } from 'lucide-react'
 import { RoomCard } from '@/components/shared/room-card'
 import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
@@ -85,47 +85,49 @@ export function KamarClient({ initialRooms, ownerId }: KamarClientProps) {
   })
 
   return (
-    <div className="space-y-8 p-1">
+    <div className="space-y-8 p-1 min-h-screen bg-[#0D0E14] text-white">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-slate-900 to-slate-700 dark:from-slate-100 dark:to-slate-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl font-bold text-white tracking-tight">
             Manajemen Kamar
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-1">Kelola daftar kamar dan statusnya</p>
+          <p className="text-gray-400 mt-1 text-sm">Kelola daftar kamar dan statusnya</p>
         </div>
         
         <Dialog open={isAddOpen} onOpenChange={setIsAddOpen}>
           <DialogTrigger asChild>
-            <Button className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2 shadow-lg shadow-indigo-500/20 transition-all hover:-translate-y-0.5">
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white gap-2 shadow-lg shadow-purple-500/20 transition-all hover:-translate-y-0.5 border border-purple-500/50">
               <Plus className="w-4 h-4" /> Tambah Kamar
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent className="bg-[#1A1B23] border-gray-800 text-white">
             <DialogHeader>
-              <DialogTitle>Tambah Kamar Baru</DialogTitle>
-              <DialogDescription>
+              <DialogTitle className="text-white">Tambah Kamar Baru</DialogTitle>
+              <DialogDescription className="text-gray-400">
                 Masukkan detail kamar baru yang akan disewakan.
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleCreate} className="space-y-4 mt-4">
-              <FloatLabelInput 
-                label="Nomor Kamar" 
-                id="nomor"
-                value={formData.nomorKamar}
-                onChange={(e) => setFormData({...formData, nomorKamar: e.target.value})}
-                required
-              />
+              <div className="space-y-2">
+                <Label className="text-gray-300">Nomor Kamar</Label>
+                <Input 
+                  value={formData.nomorKamar}
+                  onChange={(e) => setFormData({...formData, nomorKamar: e.target.value})}
+                  required
+                  className="bg-[#13141C] border-gray-700 text-white focus:border-purple-500"
+                />
+              </div>
               
               <div className="space-y-2">
-                <Label>Tipe Kamar</Label>
+                <Label className="text-gray-300">Tipe Kamar</Label>
                 <Select 
                   value={formData.tipe} 
                   onValueChange={(val) => setFormData({...formData, tipe: val})}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="bg-[#13141C] border-gray-700 text-white">
                     <SelectValue placeholder="Pilih tipe" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="bg-[#1A1B23] border-gray-700 text-white">
                     <SelectItem value="AC">Tipe AC</SelectItem>
                     <SelectItem value="NON_AC">Non AC</SelectItem>
                     <SelectItem value="PREMIUM">Premium</SelectItem>
@@ -133,29 +135,32 @@ export function KamarClient({ initialRooms, ownerId }: KamarClientProps) {
                 </Select>
               </div>
 
-              <FloatLabelInput 
-                label="Harga Sewa (per bulan)" 
-                id="harga"
-                type="number"
-                value={formData.hargaSewa}
-                onChange={(e) => setFormData({...formData, hargaSewa: e.target.value})}
-                required
-              />
+              <div className="space-y-2">
+                <Label className="text-gray-300">Harga Sewa (per bulan)</Label>
+                <Input 
+                  type="number"
+                  value={formData.hargaSewa}
+                  onChange={(e) => setFormData({...formData, hargaSewa: e.target.value})}
+                  required
+                  className="bg-[#13141C] border-gray-700 text-white focus:border-purple-500"
+                />
+              </div>
 
               <div className="space-y-2">
-                <Label>Fasilitas (pisahkan dengan koma)</Label>
+                <Label className="text-gray-300">Fasilitas (pisahkan dengan koma)</Label>
                 <Input 
                   placeholder="Contoh: Kasur, Lemari, Meja"
                   value={formData.fasilitas}
                   onChange={(e) => setFormData({...formData, fasilitas: e.target.value})}
+                  className="bg-[#13141C] border-gray-700 text-white focus:border-purple-500"
                 />
               </div>
 
               <div className="flex justify-end gap-3 pt-4">
-                <Button type="button" variant="outline" onClick={() => setIsAddOpen(false)}>
+                <Button type="button" variant="ghost" onClick={() => setIsAddOpen(false)} className="text-gray-400 hover:text-white hover:bg-[#242632]">
                   Batal
                 </Button>
-                <Button type="submit" className="bg-indigo-600 text-white" disabled={isLoading}>
+                <Button type="submit" className="bg-purple-600 hover:bg-purple-700 text-white" disabled={isLoading}>
                   {isLoading ? 'Menyimpan...' : 'Simpan Kamar'}
                 </Button>
               </div>
@@ -165,31 +170,39 @@ export function KamarClient({ initialRooms, ownerId }: KamarClientProps) {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-col md:flex-row gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col md:flex-row gap-4 bg-[#1A1B23] p-4 rounded-2xl border border-gray-800">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
           <Input 
             placeholder="Cari nomor kamar..." 
-            className="pl-9 border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus-visible:ring-indigo-500"
+            className="pl-10 bg-[#13141C] border-gray-800 text-gray-300 focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/20 rounded-xl transition-all"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
         <div className="w-full md:w-[200px]">
           <Select value={filterStatus} onValueChange={setFilterStatus}>
-            <SelectTrigger className="border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <SelectTrigger className="bg-[#13141C] border-gray-800 text-gray-300 rounded-xl">
               <div className="flex items-center gap-2">
-                <Filter className="w-4 h-4 text-slate-500" />
+                <Filter className="w-4 h-4 text-gray-500" />
                 <SelectValue placeholder="Filter Status" />
               </div>
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ALL">Semua Status</SelectItem>
-              <SelectItem value="KOSONG">Kosong</SelectItem>
-              <SelectItem value="TERISI">Terisi</SelectItem>
-              <SelectItem value="MAINTENANCE">Maintenance</SelectItem>
+            <SelectContent className="bg-[#1A1B23] border-gray-800 text-gray-300">
+              <SelectItem value="ALL" className="focus:bg-[#242632] focus:text-white">Semua Status</SelectItem>
+              <SelectItem value="KOSONG" className="focus:bg-[#242632] focus:text-white">Kosong</SelectItem>
+              <SelectItem value="TERISI" className="focus:bg-[#242632] focus:text-white">Terisi</SelectItem>
+              <SelectItem value="MAINTENANCE" className="focus:bg-[#242632] focus:text-white">Maintenance</SelectItem>
             </SelectContent>
           </Select>
+        </div>
+        <div className="flex gap-1 bg-[#13141C] p-1 rounded-xl border border-gray-800">
+           <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg bg-[#242632] text-white hover:bg-[#242632]">
+             <LayoutGrid className="w-4 h-4" />
+           </Button>
+           <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-gray-500 hover:text-white hover:bg-[#242632]">
+             <List className="w-4 h-4" />
+           </Button>
         </div>
       </div>
 
@@ -213,11 +226,12 @@ export function KamarClient({ initialRooms, ownerId }: KamarClientProps) {
       </div>
 
       {filteredRooms.length === 0 && (
-        <div className="text-center py-12 text-slate-500 dark:text-slate-400 flex flex-col items-center">
-          <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mb-4">
-            <Search className="w-8 h-8 text-slate-400" />
+        <div className="text-center py-20 text-gray-500 flex flex-col items-center bg-[#13141C]/50 rounded-3xl border border-dashed border-gray-800">
+          <div className="w-16 h-16 bg-[#1A1B23] rounded-full flex items-center justify-center mb-4 border border-gray-800">
+            <Search className="w-8 h-8 text-gray-600" />
           </div>
-          <p>Tidak ada kamar yang ditemukan.</p>
+          <p className="text-lg font-medium text-gray-400">Tidak ada kamar yang ditemukan</p>
+          <p className="text-sm text-gray-600 mt-1">Coba ubah filter atau kata kunci pencarian Anda</p>
         </div>
       )}
     </div>

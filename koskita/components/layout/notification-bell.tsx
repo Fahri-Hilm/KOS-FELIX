@@ -59,52 +59,52 @@ export function NotificationBell() {
   return (
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative">
-          <Bell className="w-5 h-5 text-slate-500 dark:text-slate-400" />
+        <Button variant="ghost" size="icon" className="relative rounded-full border border-gray-800 hover:bg-[#1A1B23] text-gray-400 hover:text-white transition-colors h-10 w-10">
+          <Bell className="w-5 h-5" />
           {unreadCount > 0 && (
-            <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white dark:border-slate-900" />
+            <span className="absolute top-2 right-2.5 w-2 h-2 bg-purple-500 rounded-full ring-2 ring-[#0D0E14]"></span>
           )}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-80 p-0" align="end">
-        <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <h4 className="font-semibold text-sm">Notifikasi</h4>
+      <DropdownMenuContent className="w-80 p-0 bg-[#1A1B23] border-gray-800 text-white" align="end">
+        <div className="p-4 border-b border-gray-800 flex items-center justify-between">
+          <h4 className="font-semibold text-sm text-white">Notifikasi</h4>
           {unreadCount > 0 && (
             <Button 
               variant="ghost" 
               size="sm" 
-              className="text-xs text-indigo-600 dark:text-indigo-400 h-auto p-0 hover:bg-transparent"
+              className="text-xs text-purple-400 hover:text-purple-300 h-auto p-0 hover:bg-transparent"
               onClick={handleMarkAllRead}
             >
               Tandai semua dibaca
             </Button>
           )}
         </div>
-        <div className="h-[300px] overflow-y-auto">
+        <div className="h-[300px] overflow-y-auto custom-scrollbar">
           {notifications.length === 0 ? (
-            <div className="p-8 text-center text-slate-500 dark:text-slate-400 text-sm">
+            <div className="p-8 text-center text-gray-500 text-sm">
               Belum ada notifikasi
             </div>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-gray-800">
               {notifications.map((notification) => (
                 <div 
                   key={notification.id}
                   className={cn(
-                    "p-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer",
-                    !notification.isRead && "bg-indigo-50/50 dark:bg-indigo-900/20"
+                    "p-4 hover:bg-[#242632] transition-colors cursor-pointer",
+                    !notification.isRead && "bg-purple-500/5"
                   )}
                   onClick={() => !notification.isRead && handleMarkAsRead(notification.id)}
                 >
                   <div className="flex justify-between items-start gap-2">
-                    <h5 className={cn("text-sm font-medium", !notification.isRead ? "text-indigo-900 dark:text-indigo-100" : "text-slate-900 dark:text-slate-100")}>
+                    <h5 className={cn("text-sm font-medium", !notification.isRead ? "text-white" : "text-gray-300")}>
                       {notification.judul}
                     </h5>
-                    <span className="text-[10px] text-slate-400 dark:text-slate-500 whitespace-nowrap">
+                    <span className="text-[10px] text-gray-500 whitespace-nowrap">
                       {formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true, locale: id })}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                  <p className="text-xs text-gray-400 mt-1 line-clamp-2">
                     {notification.konten}
                   </p>
                 </div>
