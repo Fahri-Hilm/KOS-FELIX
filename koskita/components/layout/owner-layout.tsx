@@ -49,13 +49,13 @@ export function OwnerLayout({ children }: OwnerLayoutProps) {
           {isSidebarOpen ? (
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
-                K
+                D
               </div>
-              <span className="text-xl font-bold text-white tracking-tight">KosHub<span className="text-purple-500">.</span></span>
+              <span className="text-xl font-bold text-white tracking-tight">Dclerrkost<span className="text-purple-500">.</span></span>
             </div>
           ) : (
             <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold mx-auto">
-              K
+              D
             </div>
           )}
           <button
@@ -118,9 +118,9 @@ export function OwnerLayout({ children }: OwnerLayoutProps) {
       <div className="md:hidden fixed top-0 w-full bg-[#13141C] border-b border-gray-800 z-20 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 bg-gradient-to-br from-purple-600 to-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
-            K
+            D
           </div>
-          <span className="text-xl font-bold text-white">KosHub</span>
+          <span className="text-xl font-bold text-white">Dclerrkost</span>
         </div>
         <div className="flex items-center gap-3">
           <NotificationBell />

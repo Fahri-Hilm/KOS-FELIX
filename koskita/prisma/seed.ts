@@ -5,6 +5,7 @@ const prisma = new PrismaClient()
 
 async function main() {
   const passwordHash = await bcrypt.hash('password123', 10)
+  const felixPasswordHash = await bcrypt.hash('Felix12345', 10)
 
   // 1. Create Owner
   const ownerUser = await prisma.user.upsert({
@@ -26,6 +27,27 @@ async function main() {
   })
 
   console.log('Owner created:', ownerUser.email)
+
+  // 2. Create Owner2
+  const owner2User = await prisma.user.upsert({
+    where: { email: 'Owner2@test.com' },
+    update: {},
+    create: {
+      email: 'Owner2@test.com',
+      passwordHash: felixPasswordHash,
+      role: 'OWNER',
+      owner: {
+        create: {
+          namaKos: 'Dclerrkost',
+          alamat: 'Jl. Melati No. 15',
+          noTelepon: '081234567891'
+        }
+      }
+    },
+    include: { owner: true }
+  })
+
+  console.log('Owner2 created:', owner2User.email)
 
   // 2. Create Room
   if (ownerUser.owner) {
@@ -73,6 +95,31 @@ async function main() {
       }
     })
     console.log('Tenant created:', tenantUser.email)
+
+    // 4. Create Penghuni user
+    const penghuniUser = await prisma.user.upsert({
+      where: { email: 'user@test.com' },
+      update: {},
+      create: {
+        email: 'user@test.com',
+        passwordHash: felixPasswordHash,
+        role: 'PENGHUNI',
+        penghuni: {
+          create: {
+            ownerId: ownerUser.owner.id,
+            kamarId: room.id,
+            namaLengkap: 'Felix User',
+            noTelepon: '089876543211',
+            noIdentitas: '3201234567890002',
+            fotoKTP: 'https://example.com/ktp2.jpg',
+            alamatAsal: 'Jl. Kampung Baru No. 2',
+            tanggalCheckIn: new Date(),
+            statusSewa: 'AKTIF'
+          }
+        }
+      }
+    })
+    console.log('Penghuni user created:', penghuniUser.email)
   }
 }
 

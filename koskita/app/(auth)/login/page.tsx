@@ -64,9 +64,9 @@ export default function LoginPage() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-4 hover:opacity-80 transition-opacity">
             <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/30">
-              <span className="text-white font-bold text-xl">K</span>
+              <span className="text-white font-bold text-xl">D</span>
             </div>
-            <span className="text-2xl font-bold text-slate-900 dark:text-white">KOSKITA</span>
+            <span className="text-2xl font-bold text-slate-900 dark:text-white">Dclerrkost</span>
           </Link>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Selamat Datang Kembali! 👋</h1>
           <p className="text-slate-500 dark:text-slate-400 mt-2">Masuk untuk mengelola kos atau melihat tagihan</p>

@@ -38,7 +38,7 @@ export function PenghuniLayout({ children }: PenghuniLayoutProps) {
       {/* Desktop Header - Hidden on Dashboard */}
       {!isDashboard && (
         <header className="hidden md:flex bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-8 py-4 items-center justify-between sticky top-0 z-20">
-          <span className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">KOSKITA</span>
+          <span className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">Dclerrkost</span>
           <div className="flex items-center gap-6">
             <nav className="flex gap-6">
               {menuItems.map((item) => (
@@ -72,7 +72,7 @@ export function PenghuniLayout({ children }: PenghuniLayoutProps) {
       {/* Mobile Header - Hidden on Dashboard */}
       {!isDashboard && (
         <header className="md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-3 sticky top-0 z-20 flex justify-between items-center">
-          <span className="text-xl font-bold text-indigo-600 dark:text-indigo-400">KOSKITA</span>
+          <span className="text-xl font-bold text-indigo-600 dark:text-indigo-400">Dclerrkost</span>
           <div className="flex items-center gap-2">
             <ModeToggle />
             <Button 
